@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de notas I.E La María</title>
+  
+  <style>
+
+    :root{
+        font-family: Arial, Helvetica, sans-serif;color:#111
+    }
+    body{
+        padding:40px;
+    }
+    .container{
+        max-width:420px;margin:0 auto
+    }
+    h1{
+        font-size:26px;text-align:center;margin-bottom:30px
+    }
+    label{
+        display:block;margin-top:12px;font-size:13px
+    }
+    input[type="number"]{
+        width:220px;padding:10px;border:1px solid #555;border-radius:4px;display:block;margin-top:6px
+    }
+    button{
+        margin-top:18px;padding:10px 18px;border-radius:6px;border:1px solid #666;background:#eee;cursor:pointer
+    }
+    .result{
+        margin-top:18px
+    }
+    .note{
+        margin-top:10px;font-size:14px
+    }
+    small.lead{
+        display:block;margin-top:18px;color:#333
+    }
+  </style>
+
+</head>
+<body>
+  <div style="text-align:center;">
+  <img src="escudoooo-sin-fondo.png" alt="" width="120">
+  </div>
+  <div class="container">
+    <h1>Calculadora de notas I.E La María</h1>
+<p style="text-align:center; margin-top:-20px; margin-bottom:25px; font-size:14px;">
+  <strong>Fórmula Nota Final:</strong> N1 × 0.33 + N2 × 0.33 + N3 × 0.34
+</p>
+
+
+    <label for="nota1">Nota 1</label>
+    <input id="nota1" type="number" step="0.01" placeholder="Ingrese nota 1" min="0" max="5">
+
+    <label for="nota2">Nota 2</label>
+    <input id="nota2" type="number" step="0.01" placeholder="Ingrese nota 2" min="0" max="5">
+
+    <label for="nota3">Nota 3</label>
+    <input id="nota3" type="number" step="0.01" placeholder="Ingrese nota 3" min="0" max="5">
+
+    <button id="calcular">Calcular</button>
+
+    <div class="result">
+      <div><strong>Nota final :</strong> <span id="notaFinal">-</span></div>
+      <div class="note" id="notaNecesaria">Nota necesaria para ganar la asignatura si ingresa nota 1 y nota 2:</div>
+    </div>
+  </div>
+
+  <script>
+
+    const n1 = document.getElementById('nota1');
+    const n2 = document.getElementById('nota2');
+    const n3 = document.getElementById('nota3');
+    const btn = document.getElementById('calcular');
+    const out = document.getElementById('notaFinal');
+    const neededText = document.getElementById('notaNecesaria');
+
+    btn.addEventListener('click', ()=>{
+      const a = parseFloat(n1.value) || 0;
+      const b = parseFloat(n2.value) || 0;
+      const c = parseFloat(n3.value);
+
+      if (a < 0 || a > 5 || b < 0 || b > 5 || (n3.value !== '' && (c < 0 || c > 5))) {
+        alert('Ingrese notas entre 0 y 5');
+        return;
+      }
+
+      const final = a*0.33 + b*0.33 + (isNaN(c) ? 0 : c*0.34);
+      out.textContent = final.toFixed(2);
+
+      const corte = 3.0;
+      const peso3 = 0.34;
+      const parcial = a*0.33 + b*0.33;
+
+      
+      if (n1.value !== '' && n2.value !== '' && n3.value !== '') {
+        neededText.textContent = '';
+        return;
+      }
+
+      let necesario = ((corte - parcial) / peso3);
+      necesario = Math.ceil(necesario * 10) / 10;
+
+      if (n1.value === '' && n2.value === '') {
+        neededText.textContent = 'Ingrese nota 1 y nota 2 para calcular la nota necesaria.';
+      } else if (final >= corte) {
+        neededText.textContent = 'Ganó la asignatura';
+      } else if (necesario <= 0) {
+        neededText.textContent = 'Con las notas ingresadas ya alcanzas el corte (' + corte.toFixed(2) + ').';
+      } else if (necesario > 5) {
+        neededText.textContent = 'Necesitarías ' + necesario.toFixed(2) + ' en la nota 3 — no es posible (máx 5.00).';
+      } else {
+        neededText.textContent = 'Necesitas ' + necesario.toFixed(2) + ' en la nota 3 para alcanzar ' + corte.toFixed(2) + '.';
+      }
+    });
+  </script>
+</body>
+</html>
+
